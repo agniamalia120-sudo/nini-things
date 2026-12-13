@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Blush Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-pink': '#F6B8CC',
+        'baby-pink': '#FCE1EA',
+        'rose-pink': '#E88EAC',
+        'dark-plum': '#493943',
+        'light-lavender': '#EEE8FA',
+        'white-blush': '#FFFBFD',
+        'light-primary': '#B84B72',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6B8CC',
+        'light-on-primary-container': '#493943',
+        'light-secondary': '#E88EAC',
+        'light-on-secondary': '#493943',
+        'light-secondary-container': '#FCE1EA',
+        'light-on-secondary-container': '#493943',
+        'light-tertiary': '#EEE8FA',
+        'light-on-tertiary': '#493943',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBFD',
+        'light-on-background': '#493943',
+        'light-surface': '#FFFBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE1EA',
+        'light-surface-container': '#F6B8CC',
+        'light-surface-container-high': '#EEE8FA',
+        'light-on-surface': '#493943',
+        'light-on-surface-variant': '#7A5C6B',
+        'light-outline': '#7A5C6B',
+        'light-outline-variant': '#F2D5E0',
+        'dark-primary': '#F6B8CC',
+        'dark-on-primary': '#493943',
+        'dark-primary-container': '#831D4C',
+        'dark-on-primary-container': '#FCE1EA',
+        'dark-secondary': '#E88EAC',
+        'dark-on-secondary': '#493943',
+        'dark-secondary-container': '#643347',
+        'dark-on-secondary-container': '#FCE1EA',
+        'dark-tertiary': '#3A314A',
+        'dark-on-tertiary': '#EEE8FA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F151B',
+        'dark-on-background': '#FCE1EA',
+        'dark-surface': '#1F151B',
+        'dark-surface-container-lowest': '#191015',
+        'dark-surface-container-low': '#2A1D25',
+        'dark-surface-container': '#35252F',
+        'dark-surface-container-high': '#42303B',
+        'dark-on-surface': '#FCE1EA',
+        'dark-on-surface-variant': '#D4BCC8',
+        'dark-outline': '#A88E9B',
+        'dark-outline-variant': '#543F4B',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-tertiary/40 text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface shadow-[0_8px_32px_rgba(232,142,172,0.18)] flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Admin Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-3 pb-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between text-light-on-surface">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Admin Studio</h1>
+            <span data-design-text-token="label-sm" class="rounded-full bg-light-tertiary px-2.5 py-0.5 font-label text-label-sm text-light-on-tertiary">Seller</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kelola pesanan masuk &amp; update progres</p>
+        </div>
+        <a href="../studio-home/StudioHome.html" aria-label="Buka Halaman Toko" class="w-9 h-9 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-4">
+
+      <!-- 2x2 Summary Metrics -->
+      <section aria-label="Ringkasan toko" class="grid grid-cols-2 gap-3 items-stretch">
+        <div class="h-full rounded-xl bg-light-secondary-container/70 border border-light-outline-variant p-3.5 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container">Perlu Aksi</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">notifications_active</span>
+          </div>
+          <span id="metric-action" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">2</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cek bayar &amp; brief</span>
+        </div>
+
+        <div class="h-full rounded-xl bg-light-tertiary/80 border border-light-outline-variant p-3.5 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary">Dikerjakan</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">brush</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">4</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 deadline hari ini</span>
+        </div>
+
+        <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col justify-between gap-1.5 shadow-[0_4px_14px_rgba(232,142,172,0.08)]">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Selesai</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">28</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bulan Desember</span>
+        </div>
+
+        <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col justify-between gap-1.5 shadow-[0_4px_14px_rgba(232,142,172,0.08)]">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Omzet</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">payments</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">Rp840rb</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">+18% minggu ini</span>
+        </div>
+      </section>
+
+      <!-- Search & Filter Queue -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Antrean Pesanan</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">4 Aktif</span>
+        </div>
+
+        <label class="flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 shadow-[0_4px_14px_rgba(232,142,172,0.08)]">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">search</span>
+          <input id="admin-search" type="search" placeholder="Cari ID order atau nama pembeli..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </label>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5" role="tablist" aria-label="Filter antrean admin">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="admin-tab shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Semua</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="action" class="admin-tab shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Perlu Aksi</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="progress" class="admin-tab shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Diproses</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="done" class="admin-tab shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Selesai</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Order Queue List -->
+      <section class="flex flex-col gap-3">
+
+        <!-- Admin Order 1: Waiting Payment Confirmation -->
+        <article data-status="action" data-search="bls-2049 salsa amanda pastel birthday wish" class="admin-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">BLS-2049</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Salsa Amanda</span>
+            </div>
+            <span data-design-text-token="label-sm" class="status-pill rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-primary-container">
+              Cek Bayar
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23FCE1EA%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2232%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%B8%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Pastel Birthday Wish" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Pastel Birthday Wish</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Website Custom • Wording Seller</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Rp25.000 • QRIS</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" class="confirm-pay-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-2 px-3 font-label text-label-md hover:opacity-95 transition-opacity">
+              <span data-design-text-token="label-md">Konfirmasi Bayar</span>
+            </button>
+            <button type="button" class="toggle-brief-btn rounded-full bg-light-secondary-container text-light-on-secondary-container py-2 px-3.5 font-label text-label-md hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-md">Brief</span>
+            </button>
+          </div>
+
+          <div class="brief-panel hidden rounded-md bg-light-surface border border-light-outline-variant p-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Catatan Pembeli:</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Tema pink pastel untuk ulang tahun sahabat (Naya, 21 tahun), wording dibantu seller dengan nada hangat.</p>
+          </div>
+        </article>
+
+        <!-- Admin Order 2: Paid, Ready to Start -->
+        <article data-status="action" data-search="bls-2052 dina maharani sweet mensive letter" class="admin-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">BLS-2052</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dina Maharani</span>
+            </div>
+            <span data-design-text-token="label-sm" class="status-pill rounded-full bg-light-tertiary px-2.5 py-0.5 font-label text-label-sm text-light-on-tertiary">
+              Lunas • Baru
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23FCE1EA%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2232%22%20text-anchor%3D%22middle%22%3E%F0%9F%92%8C%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Sweet Mensive Letter" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Sweet Mensive Letter</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Website Custom • Mensive</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Rp25.000 • Lunas</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" class="start-work-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-2 px-3 font-label text-label-md hover:opacity-95 transition-opacity">
+              <span data-design-text-token="label-md">Mulai Kerjakan</span>
+            </button>
+            <button type="button" class="toggle-brief-btn rounded-full bg-light-secondary-container text-light-on-secondary-container py-2 px-3.5 font-label text-label-md hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-md">Brief</span>
+            </button>
+          </div>
+
+          <div class="brief-panel hidden rounded-md bg-light-surface border border-light-outline-variant p-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Catatan Pembeli:</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Lagu latar: &#34;Love Story&#34;, 4 foto polaroid sudah dikirim via WhatsApp.</p>
+          </div>
+        </article>
+
+        <!-- Admin Order 3: In Progress, Ready to Deliver -->
+        <article data-status="progress" data-search="bls-2051 clara wijaya pastel pitch deck" class="admin-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">BLS-2051</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Clara Wijaya</span>
+            </div>
+            <span data-design-text-token="label-sm" class="status-pill rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">
+              Diproses
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23FCE1EA%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2232%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%82%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Pastel Pitch Deck" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Pastel Pitch Deck</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PowerPoint Custom • 12 Slide</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Rp35.000 • Deadline 18:00</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" class="deliver-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-2 px-3 font-label text-label-md hover:opacity-95 transition-opacity">
+              <span data-design-text-token="label-md">Kirim Link Hasil</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Admin Order 4: Completed -->
+        <article data-status="done" data-search="bls-2048 nadia putri sweet mensive letter" class="admin-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">BLS-2048</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nadia Putri</span>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 rounded-full bg-light-tertiary px-2.5 py-0.5 font-label text-label-sm text-light-on-tertiary">
+              <span class="material-symbols-outlined text-label-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              Selesai
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23FCE1EA%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2232%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%80%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Sweet Mensive Letter" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Sweet Mensive Letter</h3>
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Rp25.000</span>
+                <span data-design-text-token="label-sm" class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  5.0
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed Admin Bottom Navigation -->
+    <nav aria-label="Navigasi admin" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-2.5 flex items-center justify-around z-30">
+      <a href="../studio-admin/StudioAdmin.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+      </a>
+      <a href="../studio-admin-products/StudioAdminProducts.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Produk</span>
+      </a>
+      <a href="../studio-admin-home/StudioAdminHome.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">web</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kelola Home</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>(function(){var O=window.__ORDERS||[],ST=window.__ST||{},sec=document.querySelector('main > section:last-of-type'),T=sec.querySelector('.admin-card'),tb=T.querySelector('.confirm-pay-btn');
+tb.classList.remove('confirm-pay-btn');tb.setAttribute('data-act','1');var tpl=T.cloneNode(true);
+var G=['pay','paid','work','done'],M={pay:['action','Cek Bayar','Menunggu pembayaran','Konfirmasi Bayar'],paid:['action','Lunas • Baru','Siap dikerjakan','Mulai Kerjakan'],work:['progress','Sedang Dikerjakan','Sedang dikerjakan','Kirim Link Hasil'],done:['done','Selesai ✓','Link hasil terkirim',null]},
+PC={pay:'bg-light-primary-container text-light-on-primary-container',paid:'bg-light-tertiary text-light-on-tertiary',work:'bg-light-secondary-container text-light-on-secondary-container',done:'bg-light-tertiary text-light-on-tertiary'};
+var IM=function(e){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FCE1EA"/><text x="32" y="43" font-size="32" text-anchor="middle">'+e+'</text></svg>')};
+var L=O.length?O:[{id:'BLS-2049',date:'Salsa Amanda',name:'Pastel Birthday Wish',emoji:'🎂',total:'Rp25.000',stage:'pay',brief:'Tema pink pastel untuk ulang tahun sahabat (Naya, 21 tahun), wording dibantu seller dengan nada hangat.'},{id:'BLS-2052',date:'Dina Maharani',name:'Sweet Mensive Letter',emoji:'💌',total:'Rp25.000',stage:'paid',brief:'Lagu latar Love Story, 4 foto polaroid sudah dikirim via WhatsApp.'},{id:'BLS-2051',date:'Clara Wijaya',name:'Pastel Pitch Deck',emoji:'📊',total:'Rp35.000',stage:'work'},{id:'BLS-2048',date:'Nadia Putri',name:'Sweet Mensive Letter',emoji:'💌',total:'Rp25.000',stage:'done'}];
+function paint(c,g){var m=M[g],pl=c.querySelector('.status-pill'),b=c.querySelector('[data-act]');c.setAttribute('data-status',m[0]);c.setAttribute('data-stage',g);pl.className='status-pill rounded-full px-2.5 py-0.5 font-label text-label-sm '+PC[g];pl.textContent=m[1];
+c.querySelector('h3').nextElementSibling.textContent='Website Custom • '+m[2];if(m[3]){b.style.display='';b.querySelector('span').textContent=m[3]}else b.style.display='none'}
+function metrics(){var a=0,p=0,d=0,r=0;sec.querySelectorAll('.admin-card').forEach(function(c){var g=c.getAttribute('data-stage');if(g=='pay'||g=='paid')a++;if(g=='work')p++;if(g=='done')d++;if(g!='pay')r+=+c.getAttribute('data-amt')||0});
+var v=document.querySelectorAll('section[aria-label="Ringkasan toko"] .font-headline'),n=[a,p,d,'Rp'+r.toLocaleString('id-ID')],t=['Cek bayar & mulai kerjakan','Sedang dikerjakan','Total selesai','Dari pesanan terkonfirmasi'];
+v.forEach(function(x,i){x.textContent=n[i];x.parentElement.lastElementChild.textContent=t[i]});document.querySelector('main h2').nextElementSibling.textContent=(a+p)+' Aktif'}
+sec.querySelectorAll('.admin-card').forEach(function(c){c.remove()});
+L.slice().reverse().forEach(function(o){var g=ST[o.id];if(g=='progress')g='work';if(G.indexOf(g)<0)g=o.stage||'pay';var c=tpl.cloneNode(true),mo=c.querySelectorAll('.font-mono'),bp=c.querySelector('.brief-panel p');
+c.setAttribute('data-oid',o.id);c.setAttribute('data-amt',String(o.total).replace(/\D/g,''));c.setAttribute('data-search',(o.id+' '+o.name+' '+(o.date||'')).toLowerCase());
+mo[0].textContent=o.id;mo[0].nextElementSibling.textContent=o.date||'Pelanggan';c.querySelector('h3').textContent=o.name;c.querySelector('img').src=IM(o.emoji||'💌');mo[1].textContent=o.total+' • QRIS';
+bp.textContent=o.brief||'Detail pesanan & bukti bayar dikirim pembeli lewat Telegram.';paint(c,g);sec.insertBefore(c,sec.firstChild)});
+metrics();
+sec.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var c=b.closest('.admin-card'),n=G[G.indexOf(c.getAttribute('data-stage'))+1];if(!n)return;paint(c,n);parent.postMessage({st:{id:c.getAttribute('data-oid'),s:n}},'*');metrics();document.getElementById('admin-search').dispatchEvent(new Event('input'))})})();</script>
+<script>
+    (function () {
+      const tabs = document.querySelectorAll('.admin-tab');
+      const cards = document.querySelectorAll('.admin-card');
+      const searchInput = document.getElementById('admin-search');
+      let currentFilter = 'all';
+
+      function filterCards() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          const status = card.getAttribute('data-status');
+          const haystack = (card.getAttribute('data-search') || '').toLowerCase();
+          const show = (currentFilter === 'all' || status === currentFilter) && (!q || haystack.includes(q));
+          card.classList.toggle('hidden', !show);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-secondary-container', !active);
+            t.classList.toggle('text-light-on-secondary-container', !active);
+          });
+          filterCards();
+        });
+      });
+
+      searchInput.addEventListener('input', filterCards);
+
+      document.querySelectorAll('.toggle-brief-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.admin-card');
+          const panel = card.querySelector('.brief-panel');
+          if (panel) panel.classList.toggle('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/\.html/.test(h)){e.preventDefault();parent.postMessage({go:h,product:a.getAttribute("data-buy-id")},"*")}},true)</script></body></html>

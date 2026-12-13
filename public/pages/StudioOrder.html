@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nini Things — Order &amp; Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-pink': '#F6B8CC',
+        'baby-pink': '#FCE1EA',
+        'rose-pink': '#E88EAC',
+        'dark-plum': '#493943',
+        'light-lavender': '#EEE8FA',
+        'white-blush': '#FFFBFD',
+        'light-primary': '#B84B72',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6B8CC',
+        'light-on-primary-container': '#493943',
+        'light-secondary': '#E88EAC',
+        'light-on-secondary': '#493943',
+        'light-secondary-container': '#FCE1EA',
+        'light-on-secondary-container': '#493943',
+        'light-tertiary': '#EEE8FA',
+        'light-on-tertiary': '#493943',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBFD',
+        'light-on-background': '#493943',
+        'light-surface': '#FFFBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE1EA',
+        'light-surface-container': '#F6B8CC',
+        'light-surface-container-high': '#EEE8FA',
+        'light-on-surface': '#493943',
+        'light-on-surface-variant': '#7A5C6B',
+        'light-outline': '#7A5C6B',
+        'light-outline-variant': '#F2D5E0',
+        'dark-primary': '#F6B8CC',
+        'dark-on-primary': '#493943',
+        'dark-primary-container': '#831D4C',
+        'dark-on-primary-container': '#FCE1EA',
+        'dark-secondary': '#E88EAC',
+        'dark-on-secondary': '#493943',
+        'dark-secondary-container': '#643347',
+        'dark-on-secondary-container': '#FCE1EA',
+        'dark-tertiary': '#3A314A',
+        'dark-on-tertiary': '#EEE8FA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F151B',
+        'dark-on-background': '#FCE1EA',
+        'dark-surface': '#1F151B',
+        'dark-surface-container-lowest': '#191015',
+        'dark-surface-container-low': '#2A1D25',
+        'dark-surface-container': '#35252F',
+        'dark-surface-container-high': '#42303B',
+        'dark-on-surface': '#FCE1EA',
+        'dark-on-surface-variant': '#D4BCC8',
+        'dark-outline': '#A88E9B',
+        'dark-outline-variant': '#543F4B',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-tertiary/40 text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface shadow-[0_8px_32px_rgba(232,142,172,0.18)] flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant">
+      <a href="../studio-catalog/StudioCatalog.html" aria-label="Back to catalog" class="w-9 h-9 rounded-full bg-light-secondary-container flex items-center justify-center text-light-on-secondary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pesan &amp; Status</h1>
+      <div class="w-9" aria-hidden="true"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-4">
+
+      <!-- Mode Switcher: Order Form vs Order Tracker & Review -->
+      <div class="grid grid-cols-2 gap-2 rounded-full bg-light-secondary-container p-1">
+        <button type="button" id="tab-order-form" class="rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Order Form</span>
+        </button>
+        <button type="button" id="tab-order-status" class="rounded-full text-light-on-secondary-container py-2 font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Order Status</span>
+        </button>
+      </div>
+
+      <!-- MULTI-STEP ORDER FORM -->
+      <section id="order-form-view" class="flex flex-col gap-4">
+
+        <!-- Progress Indicator -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span id="step-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Step 1: Client Data</span>
+            <span id="live-total-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Total: Rp25.000</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5">
+            <div class="step-bar h-1.5 rounded-full bg-light-primary"></div>
+            <div class="step-bar h-1.5 rounded-full bg-light-secondary-container"></div>
+            <div class="step-bar h-1.5 rounded-full bg-light-secondary-container"></div>
+            <div class="step-bar h-1.5 rounded-full bg-light-secondary-container"></div>
+            <div class="step-bar h-1.5 rounded-full bg-light-secondary-container"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1: CLIENT DATA -->
+        <div id="prod-banner" class="hidden rounded-xl bg-light-secondary-container/60 border border-light-outline-variant p-3 flex items-center gap-3"><span id="pb-emoji" class="text-3xl"></span><div class="flex-1 min-w-0"><div id="pb-name" class="font-title text-title-md text-light-on-surface"></div><a id="pb-link" target="_blank" rel="noopener" class="font-label text-label-sm text-light-primary underline">Lihat website contoh</a></div></div>
+        <div id="step-1" class="step-panel flex flex-col gap-3">
+          <!-- Kontak Telegram -->
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Contact Platform</span>
+            <input id="client-contact" type="text" placeholder="ID Telegram kamu (mis. @nadia_id)" value="" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:ring-0">
+          </div>
+
+          <!-- Deadline Options -->
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Deadline Options</span>
+            <div class="flex flex-col gap-1.5">
+              <label class="flex items-center justify-between rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                <span class="flex items-center gap-2"><input type="radio" name="deadline" value="0" data-label="Regular (1–7 hari)" checked class="text-light-primary focus:ring-0"><span data-design-text-token="body-md" class="font-body text-body-md">Regular (1–7 hari)</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Free</span>
+              </label>
+              <label class="flex items-center justify-between rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                <span class="flex items-center gap-2"><input type="radio" name="deadline" value="2000" data-label="Rush 24 Hours" class="text-light-primary focus:ring-0"><span data-design-text-token="body-md" class="font-body text-body-md">Rush 24 Hours</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">+Rp2.000</span>
+              </label>
+              <label class="flex items-center justify-between rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                <span class="flex items-center gap-2"><input type="radio" name="deadline" value="4000" data-label="Rush 6 Hours" class="text-light-primary focus:ring-0"><span data-design-text-token="body-md" class="font-body text-body-md">Rush 6 Hours</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">+Rp4.000</span>
+              </label>
+              <label class="flex items-center justify-between rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                <span class="flex items-center gap-2"><input type="radio" name="deadline" value="6000" data-label="Rush 2 Hours" class="text-light-primary focus:ring-0"><span data-design-text-token="body-md" class="font-body text-body-md">Rush 2 Hours</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">+Rp6.000</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Music, Photo, Wording, QR Code -->
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Music Selection</span>
+              <select id="music-select" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:ring-0">
+                <option value="Same as Demo">Same as Demo</option>
+                <option value="Custom YouTube Link">Custom YouTube Link</option>
+                <option value="None">None</option>
+              </select>
+              <input id="youtube-url" type="url" placeholder="https://youtube.com/watch?v=..." class="hidden rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Photo Selection</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="photo" value="buyer" checked class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Buyer Provided</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="photo" value="seller" class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Seller (+Rp500/foto)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Wording Selection</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="wording_init" value="0" checked class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Default Wording</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="wording_init" value="7000" class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Custom (+Rp7.000)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Would you like to add a QR Code?</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="qrcode" value="0" checked class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">No (Free)</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer">
+                  <input type="radio" name="qrcode" value="1000" class="text-light-primary focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Yes (+Rp1.000)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: PRODUCT DATA -->
+        <div id="step-2" class="step-panel hidden flex flex-col gap-3">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sender Name</span>
+              <input type="text" placeholder="Nadia (or Anonymous)" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Special Date</span>
+              <input type="date" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Website Name</span>
+              <input type="text" placeholder="Happy Mensive Ours" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Custom Link Name</span>
+              <input type="text" placeholder="ninithings.com/nadia-mensive" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reply Contact</span>
+              <input type="text" placeholder="@nadia_id" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:ring-0">
+            </label>
+            <div id="buyer-photo-box" class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Photo Link (Multiple supported)</span>
+              <input type="url" placeholder="https://drive.google.com/..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0">
+            </div>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Additional Notes</span>
+              <textarea rows="2" placeholder="Any cute details or color tweaks..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 3: WORDING CUSTOMIZATION -->
+        <div id="step-3" class="step-panel hidden flex flex-col gap-3">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Would you like to customize your wording?</span>
+            <p id="word-parts" class="font-body text-body-sm text-light-on-surface-variant"></p>
+            <div class="grid grid-cols-1 gap-2"><label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer"><input type="radio" name="wording_mode" value="default" checked class="text-light-primary focus:ring-0"><span class="font-body text-body-md">No, use default wording (Free)</span></label><label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer"><input type="radio" name="wording_mode" value="buyer"  class="text-light-primary focus:ring-0"><span class="font-body text-body-md">Yes, I write my own wording (Free)</span></label><label class="flex items-center gap-2 rounded-md border border-light-outline-variant px-3 py-2 cursor-pointer"><input type="radio" name="wording_mode" value="custom"  class="text-light-primary focus:ring-0"><span class="font-body text-body-md">Yes, seller writes it for me (+fee)</span></label></div>
+            <div id="buyer-wording-box" class="hidden flex flex-col gap-2"></div>
+
+            <div id="wording-tier-box" class="hidden flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Select Length Tier (Single calculation)</span>
+              <select id="wording-tier" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:ring-0">
+                <option value="5000">Very Short (+Rp5.000)</option>
+                <option value="7000" selected>Medium / Custom (+Rp7.000)</option>
+                <option value="14000">Long (+Rp14.000)</option>
+              </select>
+              <textarea id="wording-text" maxlength="300" rows="3" placeholder="Tulis topik / poin penting untuk wording dari seller..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"></textarea>
+              <span id="char-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">0/300</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: PAYMENT SUMMARY -->
+        <div id="step-4" class="step-panel hidden flex flex-col gap-3">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-2.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Payment Summary</h2>
+            <div class="flex justify-between text-body-md"><span data-design-text-token="body-md" id="sum-prod" class="font-body text-body-md">Sweet Mensive Letter</span><span id="sum-base" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Rp25.000</span></div>
+            <div class="flex justify-between text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm">Deadline Fee</span><span id="sum-deadline" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Rp0</span></div>
+            <div class="flex justify-between text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm">Photo Fee</span><span id="sum-photo" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Rp0</span></div>
+            <div class="flex justify-between text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm">Custom Wording Fee</span><span id="sum-wording" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Rp0</span></div>
+            <div class="flex justify-between text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm">QR Code Fee</span><span id="sum-qr" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Rp0</span></div>
+            <div class="border-t border-light-outline-variant pt-2.5 flex justify-between items-center">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total Payment</span>
+              <span id="sum-total" data-design-text-token="title-lg" class="font-mono text-title-lg text-light-primary tabular-nums">Rp25.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: PEMBAYARAN QRIS -->
+        <div id="step-5" class="step-panel hidden flex flex-col gap-3">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col items-center gap-2 text-center">
+            <span class="font-title text-title-md text-light-on-surface">Bayar dengan QRIS</span><svg id="qris-svg" viewBox="-1 -1 27 27" width="180" height="180" style="background:#fff;border-radius:12px"><g fill="#493943"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="8" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Scan lewat aplikasi bank atau e-wallet</span>
+            <span id="pay-total" class="font-mono text-title-lg text-light-primary tabular-nums">Rp0</span>
+            <span id="pay-note" class="font-body text-body-sm text-light-on-surface-variant"></span>
+          </div>
+          <a id="confirm-link" href="#" class="w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 font-label text-label-lg bg-light-primary text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>Sudah bayar? Kirim konfirmasi ke admin</a>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-center">Tekan tombol di atas, kode pesanan, rincian, dan total langsung terkirim ke admin secara otomatis.</p>
+          <p id="send-status" role="status" class="font-body text-body-sm text-light-primary text-center"></p>
+          <div id="proof-box" class="hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Kirim bukti pembayaran</span>
+            <input id="proof-file" type="file" accept="image/*" class="block w-full font-body text-body-sm">
+            <button id="proof-send" type="button" class="w-full rounded-full py-3 font-label text-label-lg bg-light-primary text-light-on-primary">Kirim bukti ke admin</button>
+            <p id="proof-status" role="status" class="font-body text-body-sm text-light-primary"></p>
+          </div>
+          <a id="fallback-link" href="https://t.me/aliaworki" target="_blank" rel="noopener" class="hidden w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 font-label text-label-lg border border-light-primary text-light-primary">Buka Telegram @aliaworki</a>
+          <button id="done-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 font-label text-label-lg bg-light-tertiary text-light-on-tertiary">Lihat Status Pesanan</button>
+        </div>
+
+        <!-- Back / Continue Controls -->
+        <div id="step-controls" class="grid grid-cols-2 gap-3 pt-1">
+          <button id="prev-step-btn" type="button" class="rounded-full bg-light-tertiary text-light-on-tertiary py-3 font-label text-label-lg disabled:opacity-40">
+            <span data-design-text-token="label-lg">Back</span>
+          </button>
+          <button id="next-step-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg">
+            <span data-design-text-token="label-lg">Continue</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ORDER STATUS TRACKER & CUSTOMER REVIEW -->
+      <section id="order-status-view" class="hidden flex flex-col gap-4">
+        <div id="no-order" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center font-body text-body-sm text-light-on-surface-variant">Belum ada pesanan. Statusnya akan muncul di sini setelah kamu memesan dan mengonfirmasi pembayaran.</div>
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span id="oid" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">NT-</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sweet Mensive Letter</h2>
+            </div>
+            <span id="tracker-badge" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container px-3 py-1 font-label text-label-sm text-light-on-secondary-container">Waiting for Payment</span>
+          </div>
+
+          <!-- 4-Step Status Tracker -->
+          <div class="flex flex-col gap-2 pt-1">
+            <div class="status-step flex items-center gap-2.5 text-light-primary"><span class="material-symbols-outlined text-title-md">radio_button_checked</span><span data-design-text-token="body-md" class="font-body text-body-md">Waiting for Payment</span></div>
+            <div class="status-step flex items-center gap-2.5 text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md">radio_button_unchecked</span><span data-design-text-token="body-md" class="font-body text-body-md">Payment Confirmed</span></div>
+            <div class="status-step flex items-center gap-2.5 text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md">radio_button_unchecked</span><span data-design-text-token="body-md" class="font-body text-body-md">In Progress</span></div>
+            <div class="status-step flex items-center gap-2.5 text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md">radio_button_unchecked</span><span data-design-text-token="body-md" class="font-body text-body-md">Completed</span></div>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant border-t border-light-outline-variant pt-3">Admin akan mengecek pembayaranmu, lalu pesananmu diproses. Saat selesai, admin mengirim link websitemu lewat Telegram dan kamu bisa memberi ulasan di sini.</p>
+        </div>
+
+        <!-- Customer Review (Shown when Completed) -->
+        <div id="review-card" class="hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Leave a Review ♡</h3>
+          <input type="text" value="" placeholder="Nama kamu" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md focus:ring-0">
+          <div class="flex items-center gap-1 text-light-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+          <textarea rows="2" placeholder="Share your experience..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"></textarea>
+          <button id="submit-review-btn" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg">
+            <span data-design-text-token="label-lg">Submit Review</span>
+          </button>
+          <p id="review-thanks" class="hidden text-center font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Thank You for Your Love! ♡</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (Home, Pesan, Riwayat) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-2.5 flex items-center justify-around z-30">
+      <a href="../x/StudioHome.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../x/StudioCatalog.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Katalog</span>
+      </a>
+      <a href="../x/StudioHistory.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Riwayat</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var step = 1;
+      var stepTitles = [
+        'Step 1: Client Data',
+        'Step 2: Product Data',
+        'Step 3: Wording',
+        'Step 4: Payment Summary',
+        'Step 5: Pembayaran QRIS'
+      ];
+
+      function formatRp(n) {
+        return 'Rp' + n.toLocaleString('id-ID');
+      }
+
+      function computeFees() {
+        var base = PR0.price;
+        var deadline = Number((document.querySelector('input[name="deadline"]:checked') || {}).value || 0);
+        var photoMode = (document.querySelector('input[name="photo"]:checked') || {}).value || 'buyer';
+        var photoFee = photoMode === 'seller' ? 1500 : 0;
+        var wordingInit = Number((document.querySelector('input[name="wording_init"]:checked') || {}).value || 0);
+        var wordingMode = (document.querySelector('input[name="wording_mode"]:checked') || {}).value || 'default';
+        var wordingTier = Number(document.getElementById('wording-tier').value || 7000);
+        var wordingFee = wordingMode === 'custom' ? wordingTier : wordingInit;
+        var qrFee = Number((document.querySelector('input[name="qrcode"]:checked') || {}).value || 0);
+        var total = base + deadline + photoFee + wordingFee + qrFee;
+
+        document.getElementById('live-total-badge').textContent = 'Total: ' + formatRp(total);
+        document.getElementById('sum-deadline').textContent = formatRp(deadline);
+        document.getElementById('sum-photo').textContent = formatRp(photoFee);
+        document.getElementById('sum-wording').textContent = formatRp(wordingFee);
+        document.getElementById('sum-qr').textContent = formatRp(qrFee);
+        document.getElementById('sum-total').textContent = formatRp(total);
+
+        var plat = (document.querySelector('input[name="platform"]:checked') || {}).value || 'Telegram';
+        document.getElementById('buyer-photo-box').classList.toggle('hidden', photoMode === 'seller');
+      }
+
+      if (window.__QRIS) { var qs = document.getElementById('qris-svg'); if (qs) { var qi = document.createElement('img'); qi.src = window.__QRIS; qi.alt = 'QRIS'; qi.style.cssText = 'width:220px;max-width:100%;height:auto;border-radius:12px;background:#fff'; qs.replaceWith(qi); } }
+      function validateStep() {
+        var p = document.getElementById('step-' + step), bad = [], old = document.getElementById('req-msg'); if (old) old.remove();
+        p.querySelectorAll('input,textarea').forEach(function (el) { el.style.borderColor = ''; var t = el.type; if (t === 'radio' || t === 'checkbox' || t === 'hidden') return; if (el.closest('.hidden') || el.closest('#cmt-list')) return; if (!el.value.trim()) bad.push(el); });
+        if (!bad.length) return true;
+        bad.forEach(function (el) { el.style.borderColor = '#BA1A1A'; el.addEventListener('input', function () { el.style.borderColor = ''; }, { once: true }); });
+        var m = document.createElement('p'); m.id = 'req-msg'; m.setAttribute('role', 'alert'); m.style.cssText = 'color:#BA1A1A;font-size:12px;font-weight:600;margin:8px 0 0'; m.textContent = 'Semua isian wajib diisi dulu ya (' + bad.length + ' belum terisi) ♡';
+        document.getElementById('step-controls').before(m); bad[0].focus(); bad[0].scrollIntoView({ block: 'center' }); return false;
+      }
+      function showStep(n) {var rm = document.getElementById('req-msg'); if (rm) rm.remove();
+        step = n;
+        document.getElementById('step-label').textContent = stepTitles[n - 1];
+        document.querySelectorAll('.step-panel').forEach(function (p, i) {
+          p.classList.toggle('hidden', i + 1 !== n);
+        });
+        document.querySelectorAll('.step-bar').forEach(function (b, i) {
+          b.classList.toggle('bg-light-primary', i < n);
+          b.classList.toggle('bg-light-secondary-container', i >= n);
+        });
+        document.getElementById('prev-step-btn').disabled = (n === 1);
+        document.getElementById('step-controls').classList.toggle('hidden', n === 5);
+        document.getElementById('next-step-btn').querySelector('span').textContent = n === 4 ? 'Continue to Payment' : 'Continue';
+        computeFees();
+        if (n === 5) prepPay();
+      }
+
+      document.getElementById('next-step-btn').addEventListener('click', function () {
+        if (step < 5 && validateStep()) showStep(step + 1);
+      });
+      document.getElementById('prev-step-btn').addEventListener('click', function () {
+        if (step > 1) showStep(step - 1);
+      });
+
+      document.getElementById('music-select').addEventListener('change', function (e) {
+        document.getElementById('youtube-url').classList.toggle('hidden', e.target.value !== 'Custom YouTube Link');
+      });
+
+      document.querySelectorAll('input[name="wording_mode"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          document.getElementById('wording-tier-box').classList.toggle('hidden', r.value !== 'custom' || !r.checked);
+          computeFees();
+        });
+      });
+
+      document.getElementById('wording-text').addEventListener('input', function (e) {
+        document.getElementById('char-count').textContent = e.target.value.length + '/300';
+      });
+
+      document.querySelectorAll('input[type="radio"], select').forEach(function (el) {
+        el.addEventListener('change', computeFees);
+      });
+
+      var tabOrder = document.getElementById('tab-order-form');
+      var tabStatus = document.getElementById('tab-order-status');
+      var formView = document.getElementById('order-form-view');
+      var statusView = document.getElementById('order-status-view');
+
+      tabOrder.addEventListener('click', function () {
+        formView.classList.remove('hidden');
+        statusView.classList.add('hidden');
+        tabOrder.classList.add('bg-light-primary', 'text-light-on-primary');
+        tabStatus.classList.remove('bg-light-primary', 'text-light-on-primary');
+      });
+
+      tabStatus.addEventListener('click', function () {
+        statusView.classList.remove('hidden');
+        formView.classList.add('hidden');
+        tabStatus.classList.add('bg-light-primary', 'text-light-on-primary');
+        tabOrder.classList.remove('bg-light-primary', 'text-light-on-primary');
+      });
+
+            document.getElementById('submit-review-btn').addEventListener('click', function () {
+        document.getElementById('review-thanks').classList.remove('hidden');
+      });
+
+      var PR0 = window.__PRODUCT || { id: '', name: 'Produk', emoji: '💌', url: '#', price: 25000, words: [] };
+      var OID = 'NT-' + (1000 + Math.floor(Math.random() * 9000)), UQ = 100 + Math.floor(Math.random() * 899), posted = false;
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+      document.getElementById('sum-prod').textContent = PR0.name;
+      document.getElementById('sum-base').textContent = formatRp(PR0.price);
+      if (window.__PRODUCT) {
+        document.getElementById('prod-banner').classList.remove('hidden');
+        document.getElementById('pb-emoji').textContent = PR0.emoji; document.getElementById('pb-name').textContent = PR0.name; document.getElementById('pb-link').href = PR0.url;
+      }
+      document.getElementById('word-parts').textContent = PR0.words.length ? 'Bagian teks di website ini: ' + PR0.words.map(function (w) { return w[0]; }).join(', ') + '.' : '';
+      document.getElementById('buyer-wording-box').innerHTML = PR0.words.map(function (w, i) {
+        var f = w[2] ? '<textarea data-wi="' + i + '" rows="3" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0">' + esc(w[1]) + '</textarea>' : '<input data-wi="' + i + '" type="text" value="' + esc(w[1]) + '" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0">';
+        return '<label class="flex flex-col gap-1 font-label text-label-md text-light-on-surface">' + esc(w[0]) + f + '</label>';
+      }).join('');
+      var cmtBox = document.getElementById('buyer-wording-box');
+      cmtBox.insertAdjacentHTML('beforeend', '<div id="cmt-list" class="flex flex-col gap-2"></div><button type="button" id="add-cmt" class="self-start rounded-full border border-light-primary text-light-primary px-3 py-1.5 font-label text-label-md">+ Tambah komentar</button>');
+      function addCmt() {
+        var n = document.querySelectorAll('#cmt-list textarea').length + 1;
+        document.getElementById('cmt-list').insertAdjacentHTML('beforeend', '<label class="flex flex-col gap-1 font-label text-label-md text-light-on-surface">Komentar ' + n + '<textarea rows="2" maxlength="300" placeholder="Tulis komentar atau permintaan tambahan..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"></textarea></label>');
+      }
+      addCmt(); document.getElementById('add-cmt').addEventListener('click', addCmt);
+      var svw = document.getElementById('order-status-view'), nob = document.getElementById('no-order'), trc = svw.children[1];
+      function showOrder(o) { nob.classList.toggle('hidden', !!o); trc.classList.toggle('hidden', !o); if (o) document.getElementById('oid').textContent = o.id; }
+      showOrder(window.__LAST || null);
+      tabOrder.addEventListener('click', function () { if (!window.__PRODUCT) parent.postMessage({ go: 'StudioCatalog.html' }, '*'); });
+      function wordingText() {
+        var m = (document.querySelector('input[name="wording_mode"]:checked') || {}).value;
+        if (m === 'buyer') {
+          var ch = [];
+          document.querySelectorAll('#buyer-wording-box [data-wi]').forEach(function (el) { var w = PR0.words[el.getAttribute('data-wi')]; if (el.value.trim() !== w[1].trim()) ch.push('- ' + w[0] + ': ' + el.value.trim()); });
+          document.querySelectorAll('#cmt-list textarea').forEach(function (el, i) { if (el.value.trim()) ch.push('- Komentar ' + (i + 1) + ': ' + el.value.trim()); });
+          var t = ch.join('\n');
+          return 'Wording dari saya' + (ch.length ? ':\n' + t : ' (tanpa perubahan)');
+        }
+        if (m === 'custom') return 'Wording ditulis seller (' + document.getElementById('wording-tier').value + ')' + (document.getElementById('wording-text').value.trim() ? ': ' + document.getElementById('wording-text').value.trim() : '');
+        return 'Wording bawaan website';
+      }
+      var DETAIL = { kontak: '-', rincian: '', wording: '' };
+      function prepPay() {
+        var tot = Number(document.getElementById('sum-total').textContent.replace(/\D/g, '')), all = tot + UQ;
+        var it = [['Deadline','sum-deadline'],['Foto','sum-photo'],['Wording','sum-wording'],['QR Code','sum-qr']].filter(function (x) { return document.getElementById(x[1]).textContent !== 'Rp0'; }).map(function (x) { return x[0] + ' ' + document.getElementById(x[1]).textContent; });
+        document.getElementById('pay-total').textContent = formatRp(all);
+        document.getElementById('pay-note').textContent = formatRp(tot) + ' + kode unik ' + formatRp(UQ) + ' (untuk mencocokkan pembayaran)';
+        var msg = 'Halo Admin Nini Things, saya mau konfirmasi pesanan.\n\nKode Pesanan : ' + OID + '\nProduk       : ' + PR0.name + '\nKontak       : ' + (document.getElementById('client-contact').value || '-') + ' (Telegram)\nRincian      : ' + (it.join(', ') || 'Paket standar') + '\n' + wordingText() + '\nTotal        : ' + formatRp(all) + ' (QRIS)\nStatus       : Menunggu verifikasi pembayaran\n\nSaya sudah transfer, mohon dicek ya \u2661';
+        document.getElementById('fallback-link').href = 'https://t.me/aliaworki?text=' + encodeURIComponent(msg.slice(0, 1500));
+        DETAIL = { kontak: document.getElementById('client-contact').value.trim() || '-', rincian: it.join(', ') || 'Paket standar', wording: wordingText() };
+      }
+      function postJson(url, isi) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isi) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
+      }
+      var sending = false;
+      document.getElementById('confirm-link').addEventListener('click', function (e) {
+        e.preventDefault();
+        if (posted || sending) return;
+        var link = this, st = document.getElementById('send-status');
+        sending = true; link.style.opacity = '.6'; link.style.pointerEvents = 'none';
+        st.textContent = 'Mengirim ke admin…';
+        var o = { id: OID, name: PR0.name, emoji: PR0.emoji, total: document.getElementById('pay-total').textContent, date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) };
+        postJson('/api/telegram/pesan', Object.assign({}, o, DETAIL)).then(function (x) {
+          posted = true;
+          parent.postMessage({ order: o }, '*'); window.__LAST = o; showOrder(o);
+          link.style.display = 'none';
+          document.getElementById('done-btn').classList.remove('hidden');
+          if (x.ok && x.j.terkirim) {
+            st.textContent = 'Pesananmu sudah terkirim ke admin ✓ Sekarang kirim bukti pembayaran di bawah.';
+            document.getElementById('proof-box').classList.remove('hidden');
+          } else {
+            st.textContent = 'Pesananmu tersimpan ✓ tapi notifikasi otomatis belum aktif. Kirim konfirmasi dan bukti bayar lewat Telegram ya.';
+            document.getElementById('fallback-link').classList.remove('hidden');
+          }
+        }).catch(function () {
+          sending = false; link.style.opacity = ''; link.style.pointerEvents = '';
+          st.textContent = 'Gagal terhubung ke server. Cek koneksi lalu tekan tombolnya lagi.';
+        });
+      });
+
+      // Gambar bukti diperkecil dulu di browser (maks. 1280 px) supaya ringan dikirim.
+      function kecilkan(file, cb) {
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1280 / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(img.src);
+          cb(c.toDataURL('image/jpeg', 0.85));
+        };
+        img.onerror = function () { cb(null); };
+        img.src = URL.createObjectURL(file);
+      }
+      document.getElementById('proof-send').addEventListener('click', function () {
+        var btn = this, ps = document.getElementById('proof-status');
+        var f = document.getElementById('proof-file').files[0];
+        if (!f) { ps.textContent = 'Pilih dulu screenshot bukti pembayaran.'; return; }
+        btn.disabled = true; ps.textContent = 'Mengirim bukti…';
+        kecilkan(f, function (data) {
+          if (!data) { ps.textContent = 'Gambar tidak bisa dibaca, coba file lain.'; btn.disabled = false; return; }
+          postJson('/api/telegram/bukti', { id: OID, foto: data }).then(function (x) {
+            if (x.ok && x.j.terkirim) { ps.textContent = 'Bukti pembayaran terkirim ✓ Admin akan memverifikasi pesananmu.'; return; }
+            ps.textContent = (x.j && x.j.error) || 'Gagal mengirim bukti, coba lagi.'; btn.disabled = false;
+          }).catch(function () { ps.textContent = 'Gagal terhubung ke server, coba lagi.'; btn.disabled = false; });
+        });
+      });
+      document.getElementById('done-btn').addEventListener('click', function () { tabStatus.click(); window.scrollTo(0, 0); });
+      document.querySelectorAll('input[name="wording_mode"]').forEach(function (r) {
+        r.addEventListener('change', function () { document.getElementById('buyer-wording-box').classList.toggle('hidden', r.value !== 'buyer'); });
+      });
+      var rv = document.querySelectorAll('#review-card .text-headline-md');
+      function paint(n) { rv.forEach(function (s, i) { s.style.opacity = i < n ? '1' : '.3'; }); }
+      paint(5); rv.forEach(function (s, i) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { paint(i + 1); }); });
+      window.addEventListener('message', function (e) {
+        if (!e.data) return;
+        if (e.data.startStep) showStep(e.data.startStep);
+        if (e.data.tab === 'status') tabStatus.click();
+      });
+
+      computeFees();
+    })();
+  </script>
+
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/\.html/.test(h)){e.preventDefault();parent.postMessage({go:h,product:a.getAttribute("data-buy-id")},"*")}},true)</script></body></html>

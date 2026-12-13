@@ -1,0 +1,21 @@
+/* public/css/style.css: shell layar penuh, tanpa bingkai HP */
+:root { --bg: #FBEFF5; --accent: #B84B72; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); font-family: Poppins, system-ui, Arial, sans-serif; }
+iframe { display: block; border: 0; width: 100%; height: 100dvh; background: var(--bg); }
+#adx, #addp {
+  position: fixed;
+  left: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 12px Poppins, system-ui, Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(184, 75, 114, .3);
+  cursor: pointer;
+}
+#addp { left: auto; right: 12px; }
+[hidden] { display: none !important; }

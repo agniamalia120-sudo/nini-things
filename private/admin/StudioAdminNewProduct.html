@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tambah Katalog · Admin</title>
+<style>
+  body { margin: 0; background: #FBEFF5; font-family: Poppins, system-ui, Arial, sans-serif; color: #3a2330; padding: 16px; }
+  .kartu { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 8px 28px rgba(184, 75, 114, .14); display: grid; gap: 12px; }
+  h1 { font-size: 20px; margin: 0; }
+  label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
+  input, textarea, select { font: inherit; font-size: 15px; padding: 11px 13px; border: 1px solid #efcfdc; border-radius: 12px; background: #fffafc; width: 100%; }
+  .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .aksi { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  button { border: 0; border-radius: 999px; padding: 11px 18px; font: 600 14px Poppins, system-ui, Arial, sans-serif; cursor: pointer; }
+  .utama { background: #B84B72; color: #fff; }
+  .batal { background: #f3e3ea; color: #6b3450; }
+  button:disabled { opacity: .6; }
+  #err { color: #B84B72; font-size: 14px; min-height: 1.2em; }
+  @media (max-width: 520px) { .baris { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<form class="kartu" id="form" autocomplete="off">
+  <h1>Tambah Katalog</h1>
+  <label>Nama<input id="name" required maxlength="120" placeholder="Contoh: Happy Birthday"></label>
+  <div class="baris">
+    <label>Jenis<select id="kind"></select></label>
+    <label>Tipe<select id="tipe"></select></label>
+  </div>
+  <label>Harga (Rp)<input id="price" type="number" min="0" required placeholder="25000"></label>
+  <label>Link demo<input id="url" type="url" placeholder="https://..."></label>
+  <label>Deskripsi<textarea id="desc" rows="3" maxlength="500"></textarea></label>
+  <div id="err" role="alert"></div>
+  <div class="aksi">
+    <button type="button" class="batal" id="batal">Kembali</button>
+    <button type="submit" class="utama" id="simpan">Simpan Katalog</button>
+  </div>
+</form>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // Daftar jenis dan tipe disuntikkan oleh shell. Kalau gagal, _gagal berisi kodenya.
+  const DATA = window.__TIPE || { _gagal: 'tidak ada' };
+  const GAGAL = DATA._gagal;
+  const TIPE = Object.assign({}, DATA);
+  delete TIPE._gagal;
+
+  function kembali() { parent.postMessage({ go: 'StudioAdminProducts.html' }, '*'); }
+
+  function isi(sel, daftar, pilih) {
+    sel.innerHTML = '';
+    daftar.forEach((t) => {
+      const o = document.createElement('option');
+      o.value = t;
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+    if (pilih && daftar.includes(pilih)) sel.value = pilih;
+  }
+
+  function isiJenisDanTipe() {
+    if (!Object.keys(TIPE).length) {
+      $('err').textContent = 'Daftar jenis dan tipe gagal dimuat (kode ' + GAGAL + '). Tutup halaman ini, lalu buka lagi.';
+    }
+    isi($('kind'), Object.keys(TIPE));
+    isi($('tipe'), TIPE[$('kind').value] || []);
+  }
+
+  $('kind').addEventListener('change', () => isi($('tipe'), TIPE[$('kind').value] || []));
+  $('batal').onclick = kembali;
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('err').textContent = '';
+    $('simpan').disabled = true;
+    try {
+      const r = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('name').value,
+          kind: $('kind').value,
+          tipe: $('tipe').value,
+          price: $('price').value,
+          url: $('url').value,
+          desc: $('desc').value,
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { kembali(); return; }
+      $('err').textContent = j.error || 'Gagal menyimpan.';
+    } catch (ex) {
+      $('err').textContent = 'Tidak bisa terhubung ke server.';
+    }
+    $('simpan').disabled = false;
+  });
+
+  isiJenisDanTipe();
+</script>
+</body></html>

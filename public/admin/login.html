@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Masuk Admin · Nini Things</title>
+  <style>
+    :root { --accent: #B84B72; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 16px;
+      background: linear-gradient(180deg, #FBE4EE 0%, #FFF8FB 60%);
+      font-family: Poppins, system-ui, Arial, sans-serif; color: #3a2330;
+    }
+    .kartu {
+      width: min(380px, 100%); background: #fff; border-radius: 24px; padding: 28px 24px;
+      box-shadow: 0 12px 40px rgba(184, 75, 114, .18); display: grid; gap: 12px;
+    }
+    .logo { text-align: center; font-size: 13px; color: var(--accent); }
+    h1 { margin: 0 0 4px; font-size: 22px; text-align: center; }
+    input {
+      width: 100%; padding: 13px 16px; border: 1px solid #efcfdc; border-radius: 14px;
+      font: inherit; font-size: 16px; background: #fffafc; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    button {
+      padding: 13px; border: 0; border-radius: 999px; background: var(--accent); color: #fff;
+      font: 600 15px Poppins, system-ui, Arial, sans-serif; cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: default; }
+    #err { color: var(--accent); min-height: 1.2em; font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <form class="kartu" id="form" autocomplete="off">
+    <div class="logo">♡ Nini Things</div>
+    <h1>Masuk Admin</h1>
+    <input id="nama" type="text" placeholder="Nama" required autocomplete="username" autocapitalize="none">
+    <input id="kode" type="password" placeholder="Kode" required autocomplete="current-password">
+    <button id="tombol" type="submit">Masuk</button>
+    <div id="err" role="alert"></div>
+  </form>
+  <script>
+    const form = document.getElementById('form');
+    const nama = document.getElementById('nama');
+    const kode = document.getElementById('kode');
+    const tombol = document.getElementById('tombol');
+    const err = document.getElementById('err');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      tombol.disabled = true;
+      try {
+        const r = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: nama.value, code: kode.value }),
+        });
+        if (r.ok) { location.replace('/#admin'); return; }
+        const j = await r.json().catch(() => ({}));
+        err.textContent = j.error || 'Gagal masuk. Coba lagi.';
+      } catch (ex) {
+        err.textContent = 'Tidak bisa terhubung ke server.';
+      }
+      kode.value = '';
+      tombol.disabled = false;
+    });
+  </script>
+</body>
+</html>

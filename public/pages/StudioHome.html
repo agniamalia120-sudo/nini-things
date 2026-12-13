@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nini Things — Intro &amp; Home</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-pink': '#F6B8CC',
+        'baby-pink': '#FCE1EA',
+        'rose-pink': '#E88EAC',
+        'dark-plum': '#493943',
+        'light-lavender': '#EEE8FA',
+        'white-blush': '#FFFBFD',
+        'light-primary': '#B84B72',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6B8CC',
+        'light-on-primary-container': '#493943',
+        'light-secondary': '#E88EAC',
+        'light-on-secondary': '#493943',
+        'light-secondary-container': '#FCE1EA',
+        'light-on-secondary-container': '#493943',
+        'light-tertiary': '#EEE8FA',
+        'light-on-tertiary': '#493943',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBFD',
+        'light-on-background': '#493943',
+        'light-surface': '#FFFBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE1EA',
+        'light-surface-container': '#F6B8CC',
+        'light-surface-container-high': '#EEE8FA',
+        'light-on-surface': '#493943',
+        'light-on-surface-variant': '#7A5C6B',
+        'light-outline': '#7A5C6B',
+        'light-outline-variant': '#F2D5E0',
+        'dark-primary': '#F6B8CC',
+        'dark-on-primary': '#493943',
+        'dark-primary-container': '#831D4C',
+        'dark-on-primary-container': '#FCE1EA',
+        'dark-secondary': '#E88EAC',
+        'dark-on-secondary': '#493943',
+        'dark-secondary-container': '#643347',
+        'dark-on-secondary-container': '#FCE1EA',
+        'dark-tertiary': '#3A314A',
+        'dark-on-tertiary': '#EEE8FA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F151B',
+        'dark-on-background': '#FCE1EA',
+        'dark-surface': '#1F151B',
+        'dark-surface-container-lowest': '#191015',
+        'dark-surface-container-low': '#2A1D25',
+        'dark-surface-container': '#35252F',
+        'dark-surface-container-high': '#42303B',
+        'dark-on-surface': '#FCE1EA',
+        'dark-on-surface-variant': '#D4BCC8',
+        'dark-outline': '#A88E9B',
+        'dark-outline-variant': '#543F4B',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-tertiary/40 text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface shadow-[0_8px_32px_rgba(232,142,172,0.18)] flex flex-col relative pb-24 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Hero Banner + Status Bar + Centered Greeting (Matching Home & Discovery) -->
+    <header class="relative w-full h-56 overflow-hidden">
+      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6B8CC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EEE8FA%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20font-size%3D%2290%22%20text-anchor%3D%22middle%22%3E%26%23128140%3B%3C/text%3E%3C/svg%3E" alt="Cute pastel pink digital creative studio illustration" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-light-surface/90 via-light-surface/45 to-transparent"></div>
+
+      <!-- Status Bar -->
+      <div class="absolute top-0 inset-x-0 px-page-margin pt-3 flex items-center justify-between text-light-on-surface">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">9:41</span>
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="material-symbols-outlined text-label-lg">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-label-lg">wifi</span>
+          <span class="material-symbols-outlined text-label-lg">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Centered Brand & Greeting -->
+      <div class="absolute top-11 inset-x-0 px-page-margin flex flex-col items-center text-center gap-1">
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 rounded-full bg-light-tertiary/90 px-3 py-0.5 font-label text-label-sm text-light-on-tertiary">
+          <span class="material-symbols-outlined text-label-md text-light-primary" aria-hidden="true">favorite</span>
+          Nini Things
+        </span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">
+          Hello, lovely!
+        </h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin flex flex-col gap-section -mt-6 relative z-10">
+
+      <!-- Overlapping Pill Search / Welcome Bar -->
+      <div class="flex items-center justify-between gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2.5 shadow-[0_8px_24px_rgba(232,142,172,0.16)]">
+        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-primary">search</span>
+          <input type="search" placeholder="Search custom web or PPT..." class="w-full border-0 p-0 bg-transparent font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </div>
+        <a href="../studio-catalog/StudioCatalog.html" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:opacity-95 transition-opacity">
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+      </div>
+
+      <!-- B. Promotional Banner Carousel -->
+      <section aria-label="Promotions" class="flex flex-col gap-2.5">
+        <div class="relative rounded-xl overflow-hidden bg-light-secondary-container border border-light-outline-variant shadow-[0_8px_24px_rgba(232,142,172,0.12)]">
+          <div id="promo-track" class="flex transition-transform duration-surface-enter">
+            <!-- Slide 1 -->
+            <div class="w-full shrink-0 p-4 flex items-center justify-between gap-3">
+              <div class="flex flex-col items-start gap-1.5 flex-1 min-w-0">
+                <span data-design-text-token="label-sm" class="inline-flex rounded-full bg-light-tertiary px-2.5 py-0.5 font-label text-label-sm text-light-on-tertiary">Mensive Special</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-secondary-container text-balance">20% Off Custom Web</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Surprise your favorite person with a sweet digital letter.</p>
+                <a href="../studio-catalog/StudioCatalog.html" class="mt-1 inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-md hover:opacity-95 transition-opacity">
+                  <span data-design-text-token="label-md">Explore Promo</span>
+                </a>
+              </div>
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6B8CC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EEE8FA%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20font-size%3D%2290%22%20text-anchor%3D%22middle%22%3E%26%23128140%3B%3C/text%3E%3C/svg%3E" alt="Romantic custom website promo" class="w-24 h-24 rounded-md object-cover shrink-0">
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="w-full shrink-0 p-4 flex items-center justify-between gap-3 bg-light-tertiary">
+              <div class="flex flex-col items-start gap-1.5 flex-1 min-w-0">
+                <span data-design-text-token="label-sm" class="inline-flex rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">New Release</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-tertiary text-balance">Aesthetic PPT Bundle</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pastel slides ready for pitch decks and campus projects.</p>
+                <a href="../studio-catalog/StudioCatalog.html" class="mt-1 inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-md hover:opacity-95 transition-opacity">
+                  <span data-design-text-token="label-md">Explore Promo</span>
+                </a>
+              </div>
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6B8CC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EEE8FA%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20font-size%3D%2290%22%20text-anchor%3D%22middle%22%3E%26%23128140%3B%3C/text%3E%3C/svg%3E" alt="Aesthetic PowerPoint bundle promo" class="w-24 h-24 rounded-md object-cover shrink-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" data-slide="0" aria-label="Promo slide 1" class="promo-dot w-5 h-2 rounded-full bg-light-primary transition-all duration-state-change"></button>
+          <button type="button" data-slide="1" aria-label="Promo slide 2" class="promo-dot w-2 h-2 rounded-full bg-light-primary-container transition-all duration-state-change"></button>
+        </div>
+      </section>
+
+      <!-- C. Popular Catalog -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Our Favorites ♡</h2>
+          <a href="../studio-catalog/StudioCatalog.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">See All Catalog</a>
+        </div>
+
+        <div id="fav-grid" class="grid grid-cols-2 gap-3 items-stretch">
+          
+        </div>
+
+        <a href="../studio-catalog/StudioCatalog.html" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant py-2.5 font-label hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">See All Catalog</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (Home, Pesan, Riwayat) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-2.5 flex items-center justify-around z-30">
+      <a href="../x/StudioHome.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../x/StudioCatalog.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Katalog</span>
+      </a>
+      <a href="../x/StudioHistory.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Riwayat</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const track = document.getElementById('promo-track');
+      const dots = document.querySelectorAll('.promo-dot');
+      let currentSlide = 0;
+
+      function goToSlide(idx) {
+        currentSlide = idx;
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('w-5', i === idx);
+          dot.classList.toggle('w-2', i !== idx);
+          dot.classList.toggle('bg-light-primary', i === idx);
+          dot.classList.toggle('bg-light-primary-container', i !== idx);
+        });
+      }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          goToSlide(Number(dot.getAttribute('data-slide')));
+        });
+      });
+
+      (function(){var w=track.parentElement,x0=null,dx=0;w.style.touchAction='pan-y';
+        w.querySelectorAll('img').forEach(function(i){i.draggable=false});
+        w.addEventListener('pointerdown',function(e){x0=e.clientX;dx=0});
+        w.addEventListener('pointermove',function(e){if(x0!==null)dx=e.clientX-x0});
+        function end(){if(x0===null)return;if(dx<-40)goToSlide(Math.min(currentSlide+1,dots.length-1));else if(dx>40)goToSlide(Math.max(currentSlide-1,0));x0=null;dx=0}
+        w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);w.addEventListener('pointerleave',end)})();
+      setInterval(function () {
+        goToSlide((currentSlide + 1) % 2);
+      }, 5000);
+    })();
+  </script>
+
+
+<script>(function(){var P=(window.__PRODUCTS||[]),g=document.getElementById('fav-grid');
+['w5','w1'].forEach(function(id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
+g.insertAdjacentHTML('beforeend','<article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col justify-between gap-2.5 h-full"><div class="flex flex-col gap-2"><div class="relative"><img src="'+window.__ph(p)+'" alt="'+p.name+'" class="w-full h-28 object-cover rounded-md"><a href="'+p.url+'" target="_blank" rel="noopener" class="absolute top-1.5 right-1.5 rounded-full bg-white/90 text-light-primary px-2.5 py-0.5 font-label text-label-sm shadow">Demo ↗</a></div><span class="self-start rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">Website · '+p.cat+'</span><h3 class="font-title text-title-md text-light-on-surface leading-snug">'+p.name+'</h3><p class="font-mono text-mono-sm text-light-primary font-semibold tabular-nums">Rp'+p.price.toLocaleString('id-ID')+'</p></div><div class="flex flex-col gap-1.5"><a href="../studio-order/StudioOrder.html" data-buy-id="'+p.id+'" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary py-1.5 font-label text-label-md">Order Now</a></div></article>')})})()</script><script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/\.html/.test(h)){e.preventDefault();parent.postMessage({go:h,product:a.getAttribute("data-buy-id")},"*")}},true)</script><script>(function(){var main=document.querySelector('main');if(!main)return;
+var sec=document.createElement('section');sec.className='flex flex-col gap-3';
+sec.innerHTML='<h2 class="font-headline text-headline-md text-light-on-surface">Komentar Pelanggan ♡</h2><div id="cm-list" class="flex flex-col gap-3"></div><div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2"><span class="font-title text-title-md text-light-on-surface">Tambah komentar</span><input id="cm-name" type="text" maxlength="30" placeholder="Nama kamu" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"><div id="cm-stars" class="flex gap-1"></div><textarea id="cm-text" rows="3" maxlength="200" placeholder="Tulis komentarmu..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm focus:ring-0"></textarea><button id="cm-send" type="button" class="rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg">Kirim Komentar</button><p id="cm-msg" class="font-body text-body-sm text-light-primary"></p></div>';
+main.appendChild(sec);
+var list=sec.querySelector('#cm-list'),st=sec.querySelector('#cm-stars'),rating=5;
+function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function add(c,top){var d=document.createElement('div');d.className='rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5';
+var a=document.createElement('div');a.className='text-light-primary';a.textContent=stars(c.s);
+var b=document.createElement('b');b.className='font-title text-title-md text-light-on-surface block';b.textContent=c.n;
+var p=document.createElement('p');p.className='font-body text-body-sm text-light-on-surface-variant';p.textContent=c.t;
+d.append(a,b,p);if(top)list.prepend(d);else list.append(d)}
+(window.__COMMENTS||[]).slice().reverse().concat([{n:'Nadia P.',s:5,t:'Lucu banget! Pacarku suka banget sama websitenya ♡'}]).forEach(function(c){add(c)});
+function paint(){st.innerHTML='';for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='★';b.className='text-2xl';b.style.color=i<=rating?'#F5B301':'#C9B8C0';b.onclick=function(){rating=i;paint()};st.appendChild(b)})(i)}}
+paint();
+sec.querySelector('#cm-send').onclick=function(){var t=sec.querySelector('#cm-text').value.trim(),n=sec.querySelector('#cm-name').value.trim()||'Pelanggan',m=sec.querySelector('#cm-msg');
+if(!t){m.textContent='Tulis komentarnya dulu ya';return}
+var c={n:n,s:rating,t:t};parent.postMessage({comment:c},'*');add(c,true);sec.querySelector('#cm-text').value='';m.textContent='Terima kasih sudah berkomentar ♡'}})()</script></body></html>

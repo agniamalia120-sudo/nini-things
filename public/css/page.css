@@ -1,0 +1,27 @@
+/* public/css/page.css: dimuat di dalam halaman user agar responsif */
+
+/* HP: penuh selebar layar */
+[class*="max-w-[390px]"] { max-width: 100% !important; }
+[class*="min-h-[884px]"] { min-height: 100dvh !important; }
+img { max-width: 100%; }
+
+/* Tablet dan laptop: halaman form/riwayat lebih lebar */
+@media (min-width: 768px) {
+  [class*="max-w-[390px]"] { max-width: 720px !important; }
+  main { padding-left: 28px !important; padding-right: 28px !important; }
+}
+
+/* Laptop/desktop: Home dan Katalog memakai lebar penuh, kartu produk beberapa kolom */
+@media (min-width: 768px) {
+  body:where(:has(#fav-grid)) [class*="max-w-[390px]"],
+  body:where(:has(#catalog-grid)) [class*="max-w-[390px]"] { max-width: 1200px !important; }
+
+  #fav-grid, #catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  }
+}
+
+/* Panel filter/detail di Katalog tetap sempit */
+@media (min-width: 768px) {
+  .fixed.inset-0[class*="max-w-[390px]"] { max-width: 560px !important; }
+}

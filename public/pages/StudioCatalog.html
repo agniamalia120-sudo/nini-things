@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nini Things — Catalog &amp; Demo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-pink': '#F6B8CC',
+        'baby-pink': '#FCE1EA',
+        'rose-pink': '#E88EAC',
+        'dark-plum': '#493943',
+        'light-lavender': '#EEE8FA',
+        'white-blush': '#FFFBFD',
+        'light-primary': '#B84B72',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6B8CC',
+        'light-on-primary-container': '#493943',
+        'light-secondary': '#E88EAC',
+        'light-on-secondary': '#493943',
+        'light-secondary-container': '#FCE1EA',
+        'light-on-secondary-container': '#493943',
+        'light-tertiary': '#EEE8FA',
+        'light-on-tertiary': '#493943',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBFD',
+        'light-on-background': '#493943',
+        'light-surface': '#FFFBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE1EA',
+        'light-surface-container': '#F6B8CC',
+        'light-surface-container-high': '#EEE8FA',
+        'light-on-surface': '#493943',
+        'light-on-surface-variant': '#7A5C6B',
+        'light-outline': '#7A5C6B',
+        'light-outline-variant': '#F2D5E0',
+        'dark-primary': '#F6B8CC',
+        'dark-on-primary': '#493943',
+        'dark-primary-container': '#831D4C',
+        'dark-on-primary-container': '#FCE1EA',
+        'dark-secondary': '#E88EAC',
+        'dark-on-secondary': '#493943',
+        'dark-secondary-container': '#643347',
+        'dark-on-secondary-container': '#FCE1EA',
+        'dark-tertiary': '#3A314A',
+        'dark-on-tertiary': '#EEE8FA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F151B',
+        'dark-on-background': '#FCE1EA',
+        'dark-surface': '#1F151B',
+        'dark-surface-container-lowest': '#191015',
+        'dark-surface-container-low': '#2A1D25',
+        'dark-surface-container': '#35252F',
+        'dark-surface-container-high': '#42303B',
+        'dark-on-surface': '#FCE1EA',
+        'dark-on-surface-variant': '#D4BCC8',
+        'dark-outline': '#A88E9B',
+        'dark-outline-variant': '#543F4B',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-tertiary/40 text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface shadow-[0_8px_32px_rgba(232,142,172,0.18)] flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant">
+      <a href="../studio-home/StudioHome.html" aria-label="Back to Home" class="w-9 h-9 rounded-full bg-light-secondary-container flex items-center justify-center text-light-on-secondary-container hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Digital Catalog</h1>
+      <div class="w-9" aria-hidden="true"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-4">
+
+      <!-- Main Category Switcher (Website Catalog vs PowerPoint Catalog) -->
+      <div class="grid grid-cols-2 gap-2 rounded-full bg-light-secondary-container p-1">
+        <button type="button" data-main-cat="website" class="main-cat-tab rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Website Catalog</span>
+        </button>
+        <button type="button" data-main-cat="ppt" class="main-cat-tab rounded-full text-light-on-secondary-container py-2 font-label text-label-md hover:bg-light-surface-container-lowest/60 transition-colors duration-state-change">
+          <span data-design-text-token="label-md">PowerPoint Catalog</span>
+        </button>
+      </div>
+
+      <!-- Sub-category Filter Chips -->
+      <div id="filter-chips" class="flex flex-wrap items-center gap-2">
+        <!-- Populated dynamically by JS for Website (All, Mensive, Conversion, Birthday) or PPT -->
+      </div>
+
+      <!-- 2-Column Catalog Grid -->
+      <section aria-label="Product catalog" id="catalog-grid" class="grid grid-cols-2 gap-3 items-stretch">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Load More Button -->
+      <div class="flex justify-center pt-1 pb-4">
+        <button id="load-more-btn" type="button" class="rounded-full bg-light-tertiary text-light-on-tertiary border border-light-outline-variant px-6 py-2 font-label text-label-md hover:bg-light-secondary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Load More</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Product Detail & Live Demo Overlay -->
+    <section id="detail-modal" aria-label="Product Detail" class="hidden fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between overflow-y-auto">
+      <div class="flex flex-col">
+        <div class="sticky top-0 z-10 bg-light-surface/95 px-page-margin py-3 flex items-center justify-between border-b border-light-outline-variant">
+          <button id="close-detail-btn" type="button" aria-label="Close detail" class="w-9 h-9 rounded-full bg-light-secondary-container flex items-center justify-center text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Product Detail</span>
+          <div class="w-9" aria-hidden="true"></div>
+        </div>
+
+        <div class="p-page-margin flex flex-col gap-4">
+          <img id="detail-img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6B8CC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EEE8FA%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20font-size%3D%2290%22%20text-anchor%3D%22middle%22%3E%26%23128140%3B%3C/text%3E%3C/svg%3E" alt="Product preview" class="w-full h-52 object-cover rounded-xl border border-light-outline-variant">
+
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span id="detail-cat" data-design-text-token="label-sm" class="self-start rounded-full bg-light-tertiary px-3 py-0.5 font-label text-label-sm text-light-on-tertiary">Website · Mensive</span>
+              <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Sweet Mensive Letter</h2>
+            </div>
+            <span id="detail-price" data-design-text-token="title-lg" class="font-mono text-title-lg text-light-primary tabular-nums">Rp25.000</span>
+          </div>
+
+          <p id="detail-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            A romantic interactive web page with custom background music, polaroid photo gallery, and heartfelt letter animation.
+          </p>
+
+          <div class="rounded-xl bg-light-secondary-container/60 border border-light-outline-variant p-4 flex flex-col gap-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Included Features</h3>
+            <ul id="detail-features" class="flex flex-col gap-1.5 text-body-sm text-light-on-surface">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-label-lg text-light-primary">check_circle</span><span data-design-text-token="body-sm">Custom link slug &amp; mobile-first layout</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-label-lg text-light-primary">check_circle</span><span data-design-text-token="body-sm">Optional YouTube music &amp; QR code</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-label-lg text-light-primary">check_circle</span><span data-design-text-token="body-sm">Fast 1–7 days or Rush delivery</span></li>
+            </ul>
+          </div>
+
+          <!-- Inline Live Demo Preview Box -->
+          <div id="live-demo-box" class="hidden rounded-xl bg-light-tertiary border border-light-outline-variant p-4 flex flex-col gap-2 text-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Interactive Demo Preview ♡</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+              Playing demo preview with pastel transitions, soft heart particles, and responsive mobile framing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky bottom-0 bg-light-surface border-t border-light-outline-variant p-page-margin grid grid-cols-2 gap-3">
+        <a id="toggle-demo-btn" href="#" target="_blank" rel="noopener" type="button" class="rounded-full bg-light-tertiary text-light-on-tertiary py-3 font-label text-label-lg hover:bg-light-secondary-container transition-colors">
+          <span data-design-text-token="label-lg">View Demo</span>
+        </a>
+        <a id="order-this-btn" href="../studio-order/StudioOrder.html" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:opacity-95 transition-opacity">
+          <span data-design-text-token="label-lg">Order This Product</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fixed Bottom Navigation (Home, Pesan, Riwayat) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-2.5 flex items-center justify-around z-30">
+      <a href="../x/StudioHome.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../x/StudioCatalog.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Katalog</span>
+      </a>
+      <a href="../x/StudioHistory.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Riwayat</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="106e4bc800887ed1===../../images/cat_mensive_web.jpg|||35f3c680c6442d21===../../images/cat_birthday_web.jpg|||873f9ebb081fe0b6===../../images/cat_conversion_web.jpg|||106e4bc800887ed1===../../images/cat_mensive_web.jpg|||94a27c1f0f301a58===../../images/cat_ppt_aesthetic.jpg|||262f00ad8ed27d29===../../images/studio_promo_2.jpg">
+    (function () {
+      const products = (window.__PRODUCTS || []).map(function (p) { return Object.assign({ type: 'website', img: window.__ph(p) }, p); });
+
+      let activeType = 'website';
+      let activeFilter = 'All';
+      let showAll = false;
+
+      const filterChipsEl = document.getElementById('filter-chips');
+      const gridEl = document.getElementById('catalog-grid');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const detailModal = document.getElementById('detail-modal');
+      const liveDemoBox = document.getElementById('live-demo-box');
+
+      function formatRp(n) {
+        return 'Rp' + n.toLocaleString('id-ID');
+      }
+
+      function renderFilters() {
+        const filters = activeType === 'website'
+          ? ['All', 'Mensive', 'Confess', 'Birthday']
+          : ['All'];
+
+        filterChipsEl.innerHTML = filters.map(function (f) {
+          const active = f === activeFilter;
+          return '<button type="button" data-filter="' + f + '" class="rounded-full px-3.5 py-1.5 font-label text-label-md border transition-colors ' +
+            (active ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-secondary-container') +
+            '"><span data-design-text-token="label-md">' + f + '</span></button>';
+        }).join('');
+
+        filterChipsEl.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFilter = btn.getAttribute('data-filter');
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const filtered = products.filter(function (p) {
+          return p.type === activeType && (activeFilter === 'All' || p.cat === activeFilter);
+        });
+        const visible = showAll ? filtered : filtered.slice(0, 4);
+
+        gridEl.innerHTML = visible.map(function (p) {
+          return '<article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2.5 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col justify-between gap-2.5 h-full">' +
+            '<div class="flex flex-col gap-1.5">' +
+              '<div class="relative"><img src="' + p.img + '" alt="' + p.name + '" class="w-full h-24 object-cover rounded-md" />' + '<a href="' + p.url + '" target="_blank" rel="noopener" class="absolute top-1.5 right-1.5 rounded-full bg-white/90 text-light-primary px-2.5 py-0.5 font-label text-label-sm shadow">Demo ↗</a></div>' +
+              '<span data-design-text-token="label-sm" class="self-start rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container">' + p.cat + '</span>' +
+              '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-snug">' + p.name + '</h2>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + p.desc + '</p>' +
+              '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary font-semibold tabular-nums">' + formatRp(p.price) + '</p>' +
+            '</div>' +
+            '<div class="flex flex-col gap-1.5">' +
+              '<button type="button" data-demo-id="' + p.id + '" class="w-full rounded-full bg-light-tertiary text-light-on-tertiary py-1.5 font-label text-label-md hover:bg-light-secondary-container transition-colors"><span data-design-text-token="label-md">Detail</span></button>' +
+              '<a href="../studio-order/StudioOrder.html" data-buy-id="' + p.id + '" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary py-1.5 font-label text-label-md hover:opacity-95 transition-opacity"><span data-design-text-token="label-md">Buy Now</span></a>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        gridEl.querySelectorAll('[data-demo-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const prod = products.find(function (x) { return x.id === btn.getAttribute('data-demo-id'); });
+            if (!prod) return;
+            document.getElementById('detail-img').src = prod.img;
+            document.getElementById('detail-cat').textContent = (prod.type === 'website' ? 'Website' : 'PowerPoint') + ' · ' + prod.cat;
+            document.getElementById('detail-title').textContent = prod.name;
+            document.getElementById('detail-price').textContent = formatRp(prod.price);
+            document.getElementById('detail-desc').textContent = prod.desc;
+            document.getElementById('order-this-btn').setAttribute('data-buy-id', prod.id);
+            document.getElementById('toggle-demo-btn').href = prod.url;
+            detailModal.classList.remove('hidden');
+          });
+        });
+
+        loadMoreBtn.classList.toggle('hidden', filtered.length <= 4 || showAll);
+        if (!filtered.length) gridEl.innerHTML = '<p class="col-span-2 text-center font-body text-body-sm text-light-on-surface-variant py-8">Katalog PowerPoint segera hadir ♡</p>';
+      }
+
+      document.querySelectorAll('.main-cat-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeType = tab.getAttribute('data-main-cat');
+          activeFilter = 'All';
+          document.querySelectorAll('.main-cat-tab').forEach(function (t) {
+            const isSel = t === tab;
+            t.classList.toggle('bg-light-primary', isSel);
+            t.classList.toggle('text-light-on-primary', isSel);
+            t.classList.toggle('text-light-on-secondary-container', !isSel);
+          });
+          renderFilters();
+          renderGrid();
+        });
+      });
+
+      document.getElementById('close-detail-btn').addEventListener('click', function () {
+        detailModal.classList.add('hidden');
+      });
+
+      
+
+      loadMoreBtn.addEventListener('click', function () {
+        showAll = true;
+        renderGrid();
+      });
+
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/\.html/.test(h)){e.preventDefault();parent.postMessage({go:h,product:a.getAttribute("data-buy-id")},"*")}},true)</script></body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Produk &amp; Form | Blush Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-pink': '#F6B8CC',
+        'baby-pink': '#FCE1EA',
+        'rose-pink': '#E88EAC',
+        'dark-plum': '#493943',
+        'light-lavender': '#EEE8FA',
+        'white-blush': '#FFFBFD',
+        'light-primary': '#B84B72',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6B8CC',
+        'light-on-primary-container': '#493943',
+        'light-secondary': '#E88EAC',
+        'light-on-secondary': '#493943',
+        'light-secondary-container': '#FCE1EA',
+        'light-on-secondary-container': '#493943',
+        'light-tertiary': '#EEE8FA',
+        'light-on-tertiary': '#493943',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBFD',
+        'light-on-background': '#493943',
+        'light-surface': '#FFFBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE1EA',
+        'light-surface-container': '#F6B8CC',
+        'light-surface-container-high': '#EEE8FA',
+        'light-on-surface': '#493943',
+        'light-on-surface-variant': '#7A5C6B',
+        'light-outline': '#7A5C6B',
+        'light-outline-variant': '#F2D5E0',
+        'dark-primary': '#F6B8CC',
+        'dark-on-primary': '#493943',
+        'dark-primary-container': '#831D4C',
+        'dark-on-primary-container': '#FCE1EA',
+        'dark-secondary': '#E88EAC',
+        'dark-on-secondary': '#493943',
+        'dark-secondary-container': '#643347',
+        'dark-on-secondary-container': '#FCE1EA',
+        'dark-tertiary': '#3A314A',
+        'dark-on-tertiary': '#EEE8FA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F151B',
+        'dark-on-background': '#FCE1EA',
+        'dark-surface': '#1F151B',
+        'dark-surface-container-lowest': '#191015',
+        'dark-surface-container-low': '#2A1D25',
+        'dark-surface-container': '#35252F',
+        'dark-surface-container-high': '#42303B',
+        'dark-on-surface': '#FCE1EA',
+        'dark-on-surface-variant': '#D4BCC8',
+        'dark-outline': '#A88E9B',
+        'dark-outline-variant': '#543F4B',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-tertiary/40 text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface shadow-[0_8px_32px_rgba(232,142,172,0.18)] flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Admin Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-3 pb-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between text-light-on-surface">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+        <div class="flex items-center gap-1.5 text-light-on-surface">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kelola Produk</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Atur katalog, foto &amp; form order tiap produk</p>
+        </div>
+        <button id="add-new-product-btn" type="button" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm shrink-0 hover:opacity-95 transition-opacity">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">Tambah</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-4">
+<section id="v-list" aria-label="Daftar produk katalog" class="flex flex-col gap-2.5"><div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3"><div class="flex items-center justify-between"><h2 class="font-title text-title-md text-light-on-surface">Foto QRIS Pembayaran</h2><span id="qris-state" class="font-label text-label-sm text-light-primary"></span></div><div class="flex items-center gap-3"><img id="qris-img" alt="QRIS" class="w-24 h-24 rounded-md object-contain bg-white border border-light-outline-variant shrink-0"><div class="flex flex-col gap-2"><label class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm cursor-pointer self-start"><span class="material-symbols-outlined text-label-md" aria-hidden="true">upload</span><span>Ganti Foto QRIS</span><input id="qris-input" type="file" accept="image/*" class="hidden"></label><button id="qris-reset" type="button" class="self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm">Pakai bawaan</button></div></div><p class="font-body text-body-sm text-light-on-surface-variant">Foto ini yang dilihat pembeli di langkah Pembayaran QRIS.</p><p id="qris-toast" class="hidden font-label text-label-sm text-light-primary"></p></div><div class="flex items-center justify-between"><h2 id="list-title" class="font-title text-title-md text-light-on-surface">Daftar Katalog</h2><span class="font-label text-label-sm text-light-on-surface-variant">Pilih untuk edit form</span></div><div id="rows" class="flex flex-col gap-2.5"></div></section>
+<section id="v-edit" aria-label="Editor form wording" class="hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-[0_8px_24px_rgba(232,142,172,0.10)] flex flex-col gap-3">
+<div class="flex items-center gap-3"><img id="ed-img" alt="" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0"><div class="flex flex-col min-w-0"><span class="font-label text-label-sm text-light-primary">Mode Edit Form Wording</span><h2 id="ed-title" class="font-title text-title-md text-light-on-surface text-balance"></h2></div></div>
+<div class="flex flex-col"><h3 class="font-title text-title-md text-light-on-surface">Isi Form Wording Produk Ini</h3><span class="font-body text-body-sm text-light-on-surface-variant">Semua pertanyaan wajib diisi pembeli. Pakai tombol panah untuk mengatur urutan.</span></div>
+<div id="fields" class="flex flex-col gap-2"></div>
+<div class="rounded-md bg-light-tertiary/60 border border-light-outline-variant p-2.5 flex flex-col gap-2"><span class="font-label text-label-sm text-light-on-tertiary">Tambah Pertanyaan Form Baru</span><div class="flex items-center gap-2"><input id="nf-name" type="text" placeholder="Contoh: Nama Panggilan / Pesan Penutup" class="flex-1 min-w-0 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-light-on-surface focus:ring-0"><select id="nf-type" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-light-on-surface focus:ring-0"><option value="0">Teks</option><option value="1">Paragraf</option></select></div><button id="nf-add" type="button" class="w-full rounded-full bg-light-secondary-container text-light-on-secondary-container py-1.5 font-label text-label-sm hover:bg-light-primary-container transition-colors">+ Tambah ke Form</button></div>
+<button id="save-btn" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:opacity-95 transition-opacity">Simpan Form Wording</button>
+<p id="toast" class="hidden text-center font-label text-label-sm text-light-primary">Form wording berhasil disimpan! ♡</p></section></main>
+
+    <!-- Fixed Admin Bottom Navigation -->
+    <nav aria-label="Navigasi admin" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-2.5 flex items-center justify-around z-30">
+      <a href="../studio-admin/StudioAdmin.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+      </a>
+      <a href="../studio-admin-products/StudioAdminProducts.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Produk</span>
+      </a>
+      <a href="../studio-admin-home/StudioAdminHome.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">web</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kelola Home</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>(function(){var P=window.__PRODUCTS||[],cur=-1,$=function(i){return document.getElementById(i)},bk=$('add-new-product-btn'),hd=document.querySelector('header h1'),hp=document.querySelector('header p');
+var IM=function(e){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FCE1EA"/><text x="32" y="43" font-size="32" text-anchor="middle">'+e+'</text></svg>')};
+var CI='rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-light-on-surface focus:ring-0';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function rows(){$('list-title').textContent='Daftar Katalog ('+P.length+')';$('rows').innerHTML=P.map(function(p,i){var n=(p.words||[]).length;return '<div class="product-row rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3 shadow-[0_4px_14px_rgba(232,142,172,0.08)] flex items-center gap-3"><img src="'+IM(p.emoji||'💌')+'" alt="" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant shrink-0"><div class="flex-1 min-w-0 flex flex-col gap-0.5"><div class="flex items-center gap-1.5"><span class="rounded-full bg-light-secondary-container px-2 py-0.5 font-label text-label-sm text-light-on-secondary-container">'+esc(p.cat)+'</span><span class="font-label text-label-sm text-light-primary">'+n+' Field Form</span></div><h3 class="font-title text-title-md text-light-on-surface text-balance">'+esc(p.name)+'</h3><span class="font-mono text-mono-sm text-light-primary tabular-nums">Rp'+Number(p.price).toLocaleString('id-ID')+'</span></div><button type="button" data-i="'+i+'" class="select-product-btn rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm shrink-0"><span>Edit</span></button></div>'}).join('')}
+function fld(w){return '<div class="field-item rounded-md bg-light-surface border border-light-outline-variant p-2.5 flex flex-col gap-1.5"><div class="flex items-center gap-2"><input type="text" class="f-label flex-1 min-w-0 '+CI+'" value="'+esc(w[0])+'" aria-label="Nama pertanyaan"><select class="f-type '+CI+'" aria-label="Tipe"><option value="0"'+(w[2]?'':' selected')+'>Teks</option><option value="1"'+(w[2]?' selected':'')+'>Paragraf</option></select><button type="button" class="move-up w-7 h-7 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary shrink-0" aria-label="Naikkan"><span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_upward</span></button><button type="button" class="move-down w-7 h-7 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary shrink-0" aria-label="Turunkan"><span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_downward</span></button><button type="button" class="remove-field-btn w-7 h-7 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary shrink-0" aria-label="Hapus field"><span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span></button></div><textarea class="f-text w-full '+CI+'" rows="2" placeholder="Teks bawaan yang tampil di website">'+esc(w[1])+'</textarea></div>'}
+function view(e){$('v-list').classList.toggle('hidden',e);$('v-edit').classList.toggle('hidden',!e);bk.style.display=e?'':'none';hd.textContent=e?'Edit Form Wording':'Kelola Produk';hp.textContent=e?P[cur].name:'Pilih produk untuk mengubah form wording-nya';window.scrollTo(0,0)}
+function open(i){cur=i;var p=P[i];$('ed-img').src=IM(p.emoji||'💌');$('ed-title').textContent=p.name;$('fields').innerHTML=(p.words||[]).map(fld).join('');$('toast').classList.add('hidden');view(true)}
+$('rows').addEventListener('click',function(e){var b=e.target.closest('.select-product-btn');if(b)open(+b.getAttribute('data-i'))});
+$('fields').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.field-item');if(b.classList.contains('remove-field-btn'))r.remove();else if(b.classList.contains('move-up')&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);else if(b.classList.contains('move-down')&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r);else return;r.scrollIntoView({block:'nearest'})});
+$('nf-add').addEventListener('click',function(){var n=$('nf-name'),v=n.value.trim();if(!v){n.style.borderColor='#BA1A1A';n.focus();return}n.style.borderColor='';$('fields').insertAdjacentHTML('beforeend',fld([v,'',+$('nf-type').value]));n.value='';$('fields').lastElementChild.scrollIntoView({block:'center'})});
+$('save-btn').addEventListener('click',function(){var ws=[].map.call($('fields').querySelectorAll('.field-item'),function(r){return [r.querySelector('.f-label').value.trim()||'Tanpa judul',r.querySelector('.f-text').value,+r.querySelector('.f-type').value]});P[cur].words=ws;parent.postMessage({words:{id:P[cur].id,words:ws}},'*');var t=$('toast');t.classList.remove('hidden')});
+bk.querySelector('span:last-child').textContent='Katalog';bk.querySelector('span:first-child').textContent='arrow_back';bk.addEventListener('click',function(){rows();view(false)});
+var QR=window.__QRIS||'';function qshow(){$('qris-img').src=QR||IM('🧾');$('qris-state').textContent=QR?'Foto kustom':'Bawaan'}
+function qmsg(t){var m=$('qris-toast');m.textContent=t;m.classList.remove('hidden')}
+$('qris-input').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/png');if(u.length>1500000)u=c.toDataURL('image/jpeg',0.9);QR=u;qshow();parent.postMessage({qris:u},'*');qmsg('Foto QRIS berhasil diganti! ♡')};im.onerror=function(){qmsg('File gambar tidak bisa dibaca, coba foto lain.')};im.src=fr.result};fr.readAsDataURL(f);e.target.value=''});
+$('qris-reset').addEventListener('click',function(){QR='';qshow();parent.postMessage({qris:''},'*');qmsg('Kembali ke QRIS bawaan.')});
+qshow();
+rows();view(false)})();</script>
+
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/\.html/.test(h)){e.preventDefault();parent.postMessage({go:h,product:a.getAttribute("data-buy-id")},"*")}},true)</script></body></html>
